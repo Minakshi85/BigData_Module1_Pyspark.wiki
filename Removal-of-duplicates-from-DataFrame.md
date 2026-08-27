@@ -1,4 +1,4 @@
-% python
+``` python
 list1 = [
     (1,"Kapil", 34),
     (1,"Kapil", 34),
@@ -9,4 +9,4 @@ list1 = [
 df = spark.createDataFrame(list1).toDF("id","name","age")
 
 df.show()
-%
+```
