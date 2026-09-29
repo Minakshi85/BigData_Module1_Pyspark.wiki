@@ -29,3 +29,12 @@ df2_final = df2_grouped.select('*',
 # final display of dataframe                            )
 display((df2_final).orderBy('id'))
 ```
+<img width="670" height="210" alt="image" src="https://github.com/user-attachments/assets/b75ebb8d-30f9-4293-bec1-ad4f2aad8338" />
+``` python
+list1 = [('Alice','Badminton,Tennis'), ('Bob','Tennis, Cricket'), ('Julie','Cricket,Carrom')]
+df = spark.createDataFrame(list1, ['name','hobbies'])
+df_output = df.withColumn("Hobbies", explode(split(col("Hobbies"), ",")))
+df_output
+
+```
+
