@@ -1,5 +1,5 @@
 ### Q1 
-<img width="1758" height="740" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
 
 ```python
 # create lists with given data
@@ -35,7 +35,7 @@ display((df2_final).orderBy('id'))
 ***
 
 ### Q2
-<img width="670" height="210" alt="image" src="https://github.com/user-attachments/assets/b75ebb8d-30f9-4293-bec1-ad4f2aad8338" />
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/b75ebb8d-30f9-4293-bec1-ad4f2aad8338" />
 
 ```python
 list1 = [('Alice','Badminton,Tennis'), ('Bob','Tennis, Cricket'), ('Julie','Cricket,Carrom')]
@@ -47,7 +47,7 @@ df_output
 ***
 
 ### Q3
-<img width="991" height="178" alt="image" src="https://github.com/user-attachments/assets/cc17a3ab-5353-474e-bd9d-493f62c6ecf6" />
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/cc17a3ab-5353-474e-bd9d-493f62c6ecf6" />
 
 ```python
 list1 = [('Gao','','Ap'), ('','AP', None), (None,'','bglr')]
