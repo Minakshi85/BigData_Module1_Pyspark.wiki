@@ -1,3 +1,4 @@
+### Q1 
 <img width="1758" height="740" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
 ``` python
 # create lists with given data
@@ -29,12 +30,31 @@ df2_final = df2_grouped.select('*',
 # final display of dataframe                            )
 display((df2_final).orderBy('id'))
 ```
+
+***
+
+### Q2
 <img width="670" height="210" alt="image" src="https://github.com/user-attachments/assets/b75ebb8d-30f9-4293-bec1-ad4f2aad8338" />
 ``` python
 list1 = [('Alice','Badminton,Tennis'), ('Bob','Tennis, Cricket'), ('Julie','Cricket,Carrom')]
 df = spark.createDataFrame(list1, ['name','hobbies'])
 df_output = df.withColumn("Hobbies", explode(split(col("Hobbies"), ",")))
 df_output
-
 ```
 
+***
+
+### Q3
+<img width="991" height="178" alt="image" src="https://github.com/user-attachments/assets/cc17a3ab-5353-474e-bd9d-493f62c6ecf6" />
+``` python
+list1 = [('Gao','','Ap'), ('','AP', None), (None,'','bglr')]
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("toDF Example").getOrCreate()
+df = spark.createDataFrame(list1,['city1','city2','city3'])
+from pyspark.sql.functions import *
+df1 = df.withColumn('firstnotnull', coalesce(
+                             when(df.city1 == "", None).otherwise(df.city1),
+                             when(df.city2 == "", None).otherwise(df.city2),
+                             when(df.city3 == "", None).otherwise(df.city3)))
+df1.select('firstnotnull').show()
+```
