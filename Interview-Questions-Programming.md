@@ -58,3 +58,7 @@ df1 = df.withColumn('firstnotnull', coalesce(
                              when(df.city3 == "", None).otherwise(df.city3)))
 df1.select('firstnotnull').show()
 ```
+```python
+def hello_world():
+    print("Hello, World!")
+```
