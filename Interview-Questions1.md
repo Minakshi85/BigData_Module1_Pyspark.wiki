@@ -1,0 +1,31 @@
+<img width="1758" height="740" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
+``` python
+# create lists with given data
+l1 = [(1,'Steve'),(2,'David'),(3,'Aryan'), (4,'Shree'), (5,'Helen')]
+l2 = [(1, 'pyspark',90), (1, 'sql',100), (2, 'sql',70),(2, 'pyspark',60),(3, 'pyspark',20),(3, 'sql',30),(4, 'pyspark',50),(4, 'sql',50),(5, 'pyspark',45),(5, 'sql',45)]
+# start pyspark session
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("toDF Example").getOrCreate()
+# create dataframe
+df1 = spark.createDataFrame(l1, ["id", "name"])
+df2 = spark.createDataFrame(l2, ["id", "subject","marks"])
+# display dataframes
+#df1.show()
+#df2.show()
+# join both dataframes
+df2_join = df2.join(df1, df2.id == df1.id).drop(df1.id)
+#df2_join.show()
+# group by on id and name to get percentage
+from pyspark.sql.functions import *
+df2_grouped = df2_join.groupBy("id","name").agg(avg("marks").alias("percentage"))
+#df2_grouped
+#logic for scores
+df2_final = df2_grouped.select('*',
+                              when(df2_grouped.percentage >= 70, "Distinction")
+                              .when((df2_grouped.percentage >= 40) & (df2_grouped.percentage <= 49), 'Third Class')
+                              .when((df2_grouped.percentage >= 50) & (df2_grouped.percentage <= 59), 'Second Class')
+                              .when((df2_grouped.percentage >= 60) & (df2_grouped.percentage <= 69), 'First Class')
+                              .otherwise('fail').alias('grade')
+# final display of dataframe                            )
+display((df2_final).orderBy('id'))
+```
