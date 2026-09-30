@@ -120,4 +120,35 @@ df_final = df.withColumn("rank", dense_rank().over(dec_window))
 
 df_final.filter(df_final.rank ==1 ).drop('rank').orderBy('id').show()
 ```
-### Q7 - 
+### Q7 - Cumulative Sum
+<img width="231" height="185" alt="image" src="https://github.com/user-attachments/assets/dc5b6e3e-5c77-415b-989d-02cac262e0ff" />
+<img width="231" height="185" alt="image" src="https://github.com/user-attachments/assets/5c2be84e-85a3-4274-a03e-fb4fcde7e9c9" />
+<img width="231" height="185" alt="image" src="https://github.com/user-attachments/assets/521a7554-e419-4091-9843-45eb9aa53ed7" />
+
+``` python
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("toDF Example").getOrCreate()
+
+l1 = [
+    (1,'Steve', '2026-04-03'),
+    (2,'David', '2026-05-03'),
+    (1,'Steve','2026-05-03'), 
+    (2,'David', '2026-06-14'),
+    (5,'Helen', '2026-07-17')
+]
+  
+col1 = ['id','name','date']
+df = spark.createDataFrame(l1, col1)
+df.show()
+
+df_final = df.select('*', sum('amount').over(Window.partitionBy('id').orderBy(df.monthyear.asc())).alias("runningtotal")
+)
+df_final.orderBy('id')
+```
+### Q8 - Month over Month Change (MoM)
+``` python
+df_final = df.select('*',
+                  lag('amount').over(Window.partitionBy(df.id).orderBy(df.monthyear.asc())).alias('prev_month')
+                  ).withColumn('rev_diff', col('amount') - col('prev_month')).orderBy('id')
+df_final.show()
+```
