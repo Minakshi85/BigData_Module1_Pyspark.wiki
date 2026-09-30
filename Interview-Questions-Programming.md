@@ -1,5 +1,5 @@
 ### Q1 
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/25a7b11f-0131-44f5-be21-9f8f15fdc9e0" />
 
 ```python
 # create lists with given data
@@ -61,3 +61,63 @@ df1 = df.withColumn('firstnotnull', coalesce(
                              when(df.city3 == "", None).otherwise(df.city3)))
 df1.select('firstnotnull').show()
 ```
+### Q4 Find the Highest Salary Employee Per Department
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/26464d21-fdae-4ac1-af27-ff7483eeb68e" />
+
+``` python
+# activate pyspark session
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.appName("toDF Example").getOrCreate()
+#create list n schema and create data frame
+list1 =[(1,"A",1000,"IT"),(2,"B",1500,"IT"),(3,"C",2500,"IT"),(4,"D",3000,"HR"),(5,"E",2000,"HR"),(6,"F",1000,"HR")
+       ,(7,"G",4000,"Sales"),(8,"H",4000,"Sales"),(9,"I",1000,"Sales"),(10,"J",2000,"Sales")]
+schema1=["EmpId","EmpName","Salary","DeptName"]
+df=spark.createDataFrame(list1,schema1)
+#display(df)
+# import window functions
+from pyspark.sql.window import Window
+from pyspark.sql.functions import * 
+#create window for dec order
+dec_window = Window.partitionBy("DeptName").orderBy(desc("Salary"))
+final_df = df.withColumn("rank", dense_rank().over(dec_window))
+#filter based on rank and drop rank column
+final_df.filter(final_df.rank == 1).drop(final_df.rank).orderBy("EmpId").show()
+
+# another method
+df_rank=df.select('*',
+                  dense_rank().over(Window.partitionBy(df.DeptName).orderBy(df.Salary.desc())).alias('rank')
+                  )
+display(df_rank.filter(df_rank.rank==1))
+```
+### Q5 
+<img width="403" height="200" alt="image" src="https://github.com/user-attachments/assets/664a67c7-9b2f-45a1-9c9e-c2f96ccb4366" />
+<img width="400" height="50" alt="image" src="https://github.com/user-attachments/assets/11755267-169d-4034-8c9b-eebc65d08803" />
+
+
+# Q6 Remove duplicate records and keep latest records only
+<img width="232" height="150" alt="image" src="https://github.com/user-attachments/assets/e590b810-bab6-4505-9c81-80a832f74fe5" />
+<img width="228" height="100" alt="image" src="https://github.com/user-attachments/assets/ad670459-054a-4124-90bf-21707f60ae14" />
+
+
+``` python
+from pyspark.sql.functions import *
+from pyspark.sql.window import Window
+
+l1 = [
+    (1,'Steve', '2026-04-03'),
+    (2,'David', '2026-05-03'),
+    (1,'Steve','2026-05-03'), 
+    (2,'David', '2026-06-14'),
+    (5,'Helen', '2026-07-17')
+]
+  
+col1 = ['id','name','date']
+df = spark.createDataFrame(l1, col1)
+df.show()
+
+dec_window = Window.partitionBy('id','name').orderBy(desc('date'))
+df_final = df.withColumn("rank", dense_rank().over(dec_window))
+
+df_final.filter(df_final.rank ==1 ).drop('rank').orderBy('id').show()
+```
+### Q7 - 
