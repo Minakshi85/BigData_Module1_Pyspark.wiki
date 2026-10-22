@@ -46,24 +46,50 @@ o_f_map_red_sort.take(10)
 ```
 <img width="146" height="230" alt="image" src="https://github.com/user-attachments/assets/3ba3c20b-4ec1-49bf-ba44-607d8c8940c6" />
 
+``` python
+# Parallelize in Spark
+words =("big","Data","Is","Super","Interesting","BIG","data","IS","A", "Trending","technology") 
+w_rdd = spark.sparkContext.parallelize(words)
+w_norm = w_rdd.map(lambda x :x.lower())
+w_mapped = w_norm.map(lambda x : (x,1))
+w_redu = w_mapped.reduceByKey(lambda x, y : (x+y))
+w_redu.collect()
+```
+<img width="211" height="181" alt="image" src="https://github.com/user-attachments/assets/f72f009e-f47f-4a31-96ee-fc3abd2601cd" />
+
+``` python
+result = spark.\
+sparkContext.parallelize(words).\
+map(lambda x :x.lower()).\ # normalization of words
+map(lambda x : (x,1)).\
+reduceByKey(lambda x, y : (x+y))
+result.collect() # action should be on the next cell , it gives a flexibility to add more transformations
+```
+
 ### Core RDD Operations Overview
 
  • map(func) (Transformation):
-        • Passes each element of the RDD through a function and returns a new RDD.
- 	• Example: rdd.map(lambda x: x * 2)
- • filter(func) (Transformation):
-	• Retains only the elements of the RDD that satisfy a boolean condition (function returns true).
-	• Example: rdd.filter(lambda x: x > [1])0)
-• reduce(func) (Action):
-	• Aggregates all elements of the RDD using a binary function and returns the final result directly to the driver program.
-	• Example: rdd.reduce(lambda a, b: a + b)
-• reduceByKey(func) (Transformation):
-	• Operates on pair RDDs (key, value).
- 	• Merges the values for each key using an associative and commutative reduce function.
-        • Performs local pre-aggregation (combiner) on each partition before shuffling data across the network, making it efficient for large datasets.
-	• Example: rdd.reduceByKey(lambda a, b: a + b)
- • sortByKey(ascending=True) (Transformation):
-	• Operates on pair RDDs (key, value).
-	• Returns a new RDD sorted by the key in ascending or descending order.
-	• Example: rdd.sortByKey(ascending=False)
+*        Passes each element of the RDD through a function and returns a new RDD.
+*  	 Example: rdd.map(lambda x: x * 2)
 
+ • filter(func) (Transformation):
+*         Retains only the elements of the RDD that satisfy a boolean condition (function returns true).
+* 	  Example: rdd.filter(lambda x: x > [1]))
+
+• reduce(func) (Action):
+*         Aggregates all elements of the RDD using a binary function and returns the final result directly to the driver program.
+* 	  Example: rdd.reduce(lambda a, b: a + b)
+
+• reduceByKey(func) (Transformation):
+*          Operates on pair RDDs (key, value).
+*  	   Merges the values for each key using an associative and commutative reduce function.
+*          Performs local pre-aggregation (combiner) on each partition before shuffling data across the network, making it efficient for large datasets.
+* 	   Example: rdd.reduceByKey(lambda a, b: a + b)
+
+ • sortByKey(ascending=True) (Transformation):
+*        Operates on pair RDDs (key, value).
+* 	 Returns a new RDD sorted by the key in ascending or descending order.
+* 	 Example: rdd.sortByKey(ascending=False)
+
+parallelize() method in Apache Spark converts a local in-memory collection (such as a Python list, tuple, or Scala sequence) into a distributed Resilient Distributed Dataset (RDD), allowing Spark to process the data across cluster nodes in parallel.
+PySpark: sc.parallelize(collection, numSlices=None)
