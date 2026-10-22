@@ -49,11 +49,11 @@ o_f_map_red_sort.take(10)
 ### Core RDD Operations Overview
 
  • map(func) (Transformation):
-	• Passes each element of the RDD through a function and returns a new RDD.
-	• Example: rdd.map(lambda x: x * 2)
+        • Passes each element of the RDD through a function and returns a new RDD.
+ 	• Example: rdd.map(lambda x: x * 2)
  • filter(func) (Transformation):
 	• Retains only the elements of the RDD that satisfy a boolean condition (function returns true).
-	• Example: rdd.filter(lambda x: x > [1](https://spark.apache.org/docs/latest/rdd-programming-guide.html)0)
+	• Example: rdd.filter(lambda x: x > [1])0)
 • reduce(func) (Action):
 	• Aggregates all elements of the RDD using a binary function and returns the final result directly to the driver program.
 	• Example: rdd.reduce(lambda a, b: a + b)
