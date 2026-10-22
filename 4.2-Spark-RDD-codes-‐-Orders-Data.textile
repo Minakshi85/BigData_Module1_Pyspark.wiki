@@ -65,7 +65,10 @@ map(lambda x : (x,1)).\
 reduceByKey(lambda x, y : (x+y))
 result.collect() # action should be on the next cell , it gives a flexibility to add more transformations
 ```
-
+``` python 
+# reduce action
+spark.sparkContext.parallelize(list1).reduce(lambda x,y :x+y )
+```
 ### Core RDD Operations Overview
 
  • map(func) (Transformation):
