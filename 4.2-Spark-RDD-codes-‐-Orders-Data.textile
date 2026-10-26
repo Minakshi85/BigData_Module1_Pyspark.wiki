@@ -69,6 +69,17 @@ result.collect() # action should be on the next cell , it gives a flexibility to
 # reduce action
 spark.sparkContext.parallelize(list1).reduce(lambda x,y :x+y )
 ```
+``` python
+o_rdd = spark.sparkContext.textFile("/public/trendytech/orders/orders.csv")
+o_map = o_rdd.map(lambda x :(x.split(",")[3],x.split(",")[2]))
+o_grpbykey = o_map.groupByKey()
+result = o_grpbykey.map(lambda x: (x[0], len(x[1])))
+result.collect()
+```
+output from groupByKey() before map
+<img width="765" height="149" alt="image" src="https://github.com/user-attachments/assets/82bf03d1-cc62-473a-b696-d26bba51566a" />
+
+
 ### Core RDD Operations Overview
 
  • map(func) (Transformation):
@@ -93,6 +104,8 @@ spark.sparkContext.parallelize(list1).reduce(lambda x,y :x+y )
 *        Operates on pair RDDs (key, value).
 * 	 Returns a new RDD sorted by the key in ascending or descending order.
 * 	 Example: rdd.sortByKey(ascending=False)
+
+GroupByKey is a data transformation operation in distributed processing frameworks like Apache Spark and Apache Beam that collects and groups all values associated with each unique key into a single sequence or iterable collection (K, Iterable[V]).
 
 parallelize() method in Apache Spark converts a local in-memory collection (such as a Python list, tuple, or Scala sequence) into a distributed Resilient Distributed Dataset (RDD), allowing Spark to process the data across cluster nodes in parallel.
 PySpark: sc.parallelize(collection, numSlices=None)
