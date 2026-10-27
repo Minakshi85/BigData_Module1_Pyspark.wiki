@@ -79,7 +79,15 @@ result.collect()
 output from groupByKey() before map
 <img width="765" height="149" alt="image" src="https://github.com/user-attachments/assets/82bf03d1-cc62-473a-b696-d26bba51566a" />
 
-
+``` python 
+# join orders and customer data using RDD
+o_base = spark.sparkContext.textFile("/public/trendytech/orders/orders_1gb.csv")
+o_map = o_base.map(lambda x :(x.split(",")[2],x.split(",")[3]))
+c_base = spark.sparkContext.textFile("/public/trendytech/retail_db/customers/part-00000")
+c_map = c_base.map(lambda x :(x.split(",")[0],x.split(",")[8]))
+joined = c_map.join(o_map)
+joined.saveAsTextFile("data/orders_cust_joined")
+```
 ### Core RDD Operations Overview
 
  • map(func) (Transformation):
